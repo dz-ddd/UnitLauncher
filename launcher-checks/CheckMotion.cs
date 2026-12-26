@@ -16,14 +16,79 @@ internal static partial class Checks
     struct MotionBounds { public int L,T,R,B; }
     [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr hwnd,out MotionBounds b);
     [DllImport("user32.dll")] static extern bool SetWindowPos(IntPtr hwnd,IntPtr order,int x,int y,int w,int h,uint flags);
+    [DllImport("user32.dll")] static extern bool ShowWindow(IntPtr hwnd,int command);
+
+    static Window Sample() => new() {
+            AllowsTransparency=true, WindowStyle=WindowStyle.None, ShowInTaskbar=false, ShowActivated=false,
+            ResizeMode=ResizeMode.NoResize, IsHitTestVisible=false, Opacity=0, Width=400, Height=260, Left=140, Top=180
+    };
+
+    // Use the production HUD against our own inactive windows, never the user's client.
+    static void CheckLayers()
+    {
+        var client=Sample();
+        var cover=Sample();
+        var hud=new ArmorHost { Opacity=0 };
+        try
+        {
+            client.Show();
+            cover.Show();
+            var source=new WindowInteropHelper(client).Handle;
+            var other=new WindowInteropHelper(cover).Handle;
+            var frame=new WindowInteropHelper(hud).Handle;
+            const uint previous=3;
+            const uint zOnly=0x13; // No size, move or activation
+            bool Above(IntPtr a,IntPtr b)
+            {
+                bool result=false;
+                Native.EnumWindows((h,_)=>{
+                    if (h==a) result=true;
+                    return h!=a && h!=b;
+                },IntPtr.Zero);
+                return result;
+            }
+            bool Paired() => Native.IsWindowVisible(frame) && Native.GetWindow(source,previous)==frame;
+            bool Normal() => (Native.GetWindowLongW(frame,-20)&8)==0;
+            SetWindowPos(source,IntPtr.Zero,0,0,0,0,zOnly);
+            SetWindowPos(other,IntPtr.Zero,0,0,0,0,zOnly);
+            hud.Track(source);
+            Require(Desktop.GetForegroundWindow()!=source && Paired() && Normal() && Above(other,frame),
+                "inactive HUD above client and behind covering window");
+            SetWindowPos(source,IntPtr.Zero,0,0,0,0,zOnly);
+            hud.Track(source);
+            Require(Paired() && Above(frame,other),"restore HUD order without moving the client");
+            SetWindowPos(other,frame,0,0,0,0,zOnly);
+            hud.Track(source);
+            Require(Paired() && Above(other,frame),"interposed window remains above HUD");
+            SetWindowPos(source,IntPtr.Zero,105,108,756,540,0x14);
+            hud.Track(source);
+            Require(Paired() && Normal() && Above(other,frame),"background resize preserves order");
+            ShowWindow(source,7); // SW_SHOWMINNOACTIVE
+            hud.Track(source);
+            Require(!hud.IsVisible,"minimize hides HUD");
+            ShowWindow(source,4); // SW_SHOWNOACTIVATE
+            hud.Track(source);
+            Require(Paired() && Normal(),"restore without focus reattaches HUD");
+            client.Hide();
+            hud.Track(source);
+            Require(!hud.IsVisible,"hidden client hides HUD");
+            client.Show();
+            hud.Track(source);
+            Require(Paired(),"reshow restores HUD");
+            hud.Track(IntPtr.Zero);
+            Require(!hud.IsVisible,"detach hides HUD");
+        }
+        finally
+        {
+            hud.Close();
+            cover.Close();
+            client.Close();
+        }
+    }
 
     // Two transparent test windows. No user input and no interaction with installed applications.
     static void CheckMotion()
     {
-        static Window Sample() => new() {
-            AllowsTransparency=true, WindowStyle=WindowStyle.None, ShowInTaskbar=false, ShowActivated=false,
-            ResizeMode=ResizeMode.NoResize, IsHitTestVisible=false, Opacity=0, Width=400, Height=260, Left=140, Top=180
-        };
         var client=Sample();
         var shell=Sample();
         client.Show();

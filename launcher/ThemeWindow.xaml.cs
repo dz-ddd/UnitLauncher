@@ -137,7 +137,7 @@ public partial class ThemeWindow : Window
         Publish.Content=_theme.IsGpt ? "复制"+mode+"主题":installed ? "更新深浅主题":"安装深浅主题";
         Status.Text=installed ? "已安装  ·  在客户端内选择预设":"";
         Instructions.Text=_theme.IsGpt
-            ? "在 GPT 设置 → 外观 → "+mode+"主题中导入配色。切回 GPT 查看装甲。内层装饰可在启动台托盘菜单单独开关。"
+            ? "在 GPT 设置 → 外观 → "+mode+"主题中导入配色。切换应用时装甲跟随 GPT 保留，托盘菜单可单独开关内层装饰。"
             : "在反重力中打开 Plugins → Installed → "+_theme.Name+"，在 Themes 下点击 Apply。也可在 Settings → Appearance → Preset 切回 Default。";
     }
 

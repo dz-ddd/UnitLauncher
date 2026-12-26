@@ -27,7 +27,7 @@
 
 二号机的窗口内部还有明日香、二号机装甲和定位环。它们是半透明静态装饰，窗口最大化后也会保留。右键单击系统托盘的机甲启动台图标，取消「显示窗口内装饰」就能单独关闭这一层。选择「关闭装甲 HUD」可同时关闭内外两层。
 
-装甲由独立的透明窗口绘制，仅在 ChatGPT 主窗口位于前台时显示，鼠标操作穿透到原窗口。它不读取聊天内容，不修改客户端文件。当前会话中重开 ChatGPT 时会重新挂载。电脑重启后请打开机甲启动台或使用 ChatGPT 机甲快捷方式来恢复 HUD。没有新增 Windows 登录启动项。
+装甲由独立的透明窗口绘制。切换到其他应用时，ChatGPT 露出的部分仍会显示装甲，其他窗口可正常覆盖它。最小化、隐藏或关闭 ChatGPT 时装甲会收起，恢复窗口后重新显示。鼠标操作穿透到原窗口。启动台不读取聊天内容，不修改客户端文件。电脑重启后请打开机甲启动台或使用 ChatGPT 机甲快捷方式来恢复 HUD。没有新增 Windows 登录启动项。
 
 - **ChatGPT 二号机**采用深绯红、朱红和琥珀配色。点击「打开 GPT 设置」，在外观中先复制原主题留存，再回启动台复制深色或浅色主题，到对应模式旁点「导入」并确认。也可以使用 `NativeThemes\unit-02\dark.txt` 或 `light.txt` 中的完整内容。需要支持主题导入的 [ChatGPT 桌面客户端](https://learn.chatgpt.com/docs/app/settings)。
 - **Antigravity Mark.06** 配有蓝金色语法高亮和机甲壁纸。首页和聊天有不同的强度。点击「安装深浅主题」，在反重力 Plugins → Installed 中选择「Mark.06 · 月面轨道」，确认插件已启用，在 Themes 下点击 Apply。Settings → Appearance → Preset 可切回 Default。支持 [Antigravity App 2.42 及以上](https://antigravity.google/docs/themes/)。

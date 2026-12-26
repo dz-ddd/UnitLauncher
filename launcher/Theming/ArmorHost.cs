@@ -35,11 +35,10 @@ internal sealed class ArmorHost : Window
     [StructLayout(LayoutKind.Sequential)]
     struct Bounds { public int Left,Top,Right,Bottom; }
     [DllImport("dwmapi.dll")] static extern int DwmGetWindowAttribute(IntPtr hwnd,int key,out Bounds rect,int size);
-    [DllImport("user32.dll")] static extern int GetWindowLongW(IntPtr hwnd,int key);
     [DllImport("user32.dll",SetLastError=true)] static extern int SetWindowLongW(IntPtr hwnd,int key,int value);
 
     // Set styles on our window alone. Layered + transparent forwards all mouse input to the desktop.
-    ArmorHost()
+    internal ArmorHost()
     {
         Title="机甲启动台 · GPT HUD";
         WindowStyle=WindowStyle.None;
@@ -50,19 +49,20 @@ internal sealed class ArmorHost : Window
         ShowActivated=false;
         Focusable=false;
         IsHitTestVisible=false;
-        Topmost=true;
+        Topmost=false;
         Width=Height=1;
         Content=_frame;
         _handle=new WindowInteropHelper(this).EnsureHandle();
         const int extended=-20,passThrough=0x20,noActivate=0x08000000,toolWindow=0x80;
-        int flags=GetWindowLongW(_handle,extended)|passThrough|noActivate|toolWindow;
+        int flags=Native.GetWindowLongW(_handle,extended)|passThrough|noActivate|toolWindow;
         SetWindowLongW(_handle,extended,flags);
-        if ((GetWindowLongW(_handle,extended)&flags)!=flags)
+        if ((Native.GetWindowLongW(_handle,extended)&flags)!=flags)
         {
             throw new Win32Exception("无法启用鼠标穿透，已取消装甲显示。");
         }
         _timer.Tick+=Observe;
         _timer.Interval=TimeSpan.FromMilliseconds(16);
+        Closed+=(_,_)=>ReleaseMotion();
     }
 
     // A command line can select only a validated local template, never a path.
@@ -157,7 +157,7 @@ internal sealed class ArmorHost : Window
         return rails;
     }
 
-    // Refresh the selection once per second and cache package lookup across foreground probes.
+    // Keep the verified window across focus changes. Only rediscover a hidden or replaced client.
     void Observe(object sender,EventArgs e)
     {
         var now=DateTime.UtcNow;
@@ -182,26 +182,36 @@ internal sealed class ArmorHost : Window
                 ReleaseMotion();
             }
         }
-        var front=Desktop.GetForegroundWindow();
-        if (front!=_client && now>=_nextScan)
+        if (now>=_nextScan && (_client==IntPtr.Zero || !Native.IsWindowVisible(_client)))
         {
-            ReleaseMotion();
-            _client=Desktop.FindWindow();
             _nextScan=now.AddMilliseconds(650);
-        }
-        if (_client==IntPtr.Zero || _client!=front || Native.IsIconic(_client))
-        {
-            Conceal();
+            Track(Desktop.FindWindow());
             return;
         }
-        _motion??=new WindowMotion(_client,_handle,Follow);
+        Follow();
+    }
+
+    internal void Track(IntPtr client)
+    {
+        if (_client!=client)
+        {
+            ReleaseMotion();
+            _client=client;
+        }
         Follow();
     }
 
     // The event path avoids process discovery, theme I/O and WPF layout on ordinary moves.
     void Follow()
     {
-        if (_client!=Desktop.GetForegroundWindow() || Native.IsIconic(_client))
+        if (_motion!=null && !_motion.SameTarget) _client=IntPtr.Zero;
+        if (!Native.Displayed(_client))
+        {
+            Conceal();
+            return;
+        }
+        _motion??=new WindowMotion(_client,_handle,Follow);
+        if (IsVisible && !_motion.MatchLayer())
         {
             Conceal();
             return;
@@ -227,7 +237,15 @@ internal sealed class ArmorHost : Window
         var pos=Drawing.Rectangle.FromLTRB(b.Left-Px(rails.Left),b.Top-Px(rails.Top),
             b.Right+Px(rails.Right),b.Bottom+Px(rails.Bottom));
         _frame.SetRails(rails);
-        if (!IsVisible) Show();
+        if (!IsVisible)
+        {
+            Show();
+            if (!_motion.MatchLayer())
+            {
+                Conceal();
+                return;
+            }
+        }
         _motion.Place(raw,scale,pos);
         var now=DateTime.UtcNow;
         if (_second!=now.Second && rails.Bottom>0)
@@ -243,7 +261,7 @@ internal sealed class ArmorHost : Window
         _motion=null;
     }
 
-    // Do not leave a topmost frame on an unrelated application or a dialog.
+    // A minimized, hidden, cloaked or closed client must not leave a detached frame.
     void Conceal()
     {
         ReleaseMotion();

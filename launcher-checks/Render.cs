@@ -24,6 +24,7 @@ internal static partial class Checks
             {
                 var app=new Application { ShutdownMode=ShutdownMode.OnExplicitShutdown };
                 CheckMotion();
+                CheckLayers();
                 app.Shutdown();
                 return 0;
             }

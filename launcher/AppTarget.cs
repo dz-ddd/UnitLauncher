@@ -123,18 +123,22 @@ internal static class Native
 
     [DllImport("user32.dll")] internal static extern bool EnumWindows(Visitor visitor,IntPtr state);
     [DllImport("user32.dll",CharSet=CharSet.Unicode)] internal static extern IntPtr FindWindow(string type,string title);
-    [DllImport("user32.dll")] static extern bool IsWindowVisible(IntPtr h);
+    [DllImport("user32.dll")] internal static extern bool IsWindowVisible(IntPtr h);
     [DllImport("user32.dll")] internal static extern bool IsIconic(IntPtr h);
     [DllImport("user32.dll")] static extern bool GetWindowRect(IntPtr h,out Bounds r);
-    [DllImport("user32.dll")] static extern uint GetWindowThreadProcessId(IntPtr h,out uint id);
-    [DllImport("user32.dll")] static extern IntPtr GetWindow(IntPtr h,uint cmd);
-    [DllImport("user32.dll")] static extern int GetWindowLongW(IntPtr h,int index);
+    [DllImport("user32.dll")] internal static extern uint GetWindowThreadProcessId(IntPtr h,out uint id);
+    [DllImport("user32.dll")] internal static extern IntPtr GetWindow(IntPtr h,uint cmd);
+    [DllImport("user32.dll")] internal static extern int GetWindowLongW(IntPtr h,int index);
     [DllImport("dwmapi.dll")] static extern int DwmGetWindowAttribute(IntPtr h,int key,out int value,int size);
     [DllImport("kernel32.dll")] static extern IntPtr OpenProcess(uint access,bool inherit,uint id);
     [DllImport("kernel32.dll",CharSet=CharSet.Unicode)] static extern bool QueryFullProcessImageName(IntPtr p,uint flags,StringBuilder path,ref int length);
     [DllImport("kernel32.dll")] static extern bool CloseHandle(IntPtr h);
     [DllImport("user32.dll",CharSet=CharSet.Unicode)] static extern IntPtr SendMessageTimeout(
         IntPtr h,uint message,IntPtr w,IntPtr l,uint flags,uint timeout,out IntPtr result);
+
+    // A background window can still be on screen. DWM cloaks windows on other virtual desktops.
+    internal static bool Displayed(IntPtr h) => h!=IntPtr.Zero && IsWindowVisible(h) && !IsIconic(h)
+        && DwmGetWindowAttribute(h,14,out int cloak,4)==0 && cloak==0;
 
     // Ignore invisible, owned, system-cloaked and small utility windows. Keep minimized clients restorable.
     internal static long ClientSize(IntPtr h)
