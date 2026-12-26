@@ -1,0 +1,111 @@
+using System;
+using System.Windows;
+using System.Windows.Media;
+
+namespace Sequence;
+
+/// <summary>Static cel portrait for the side of the desktop window, drawn on a 300 by 400 artboard.</summary>
+internal static class PilotPrint
+{
+    internal static readonly ImageSource Picture=Render();
+
+    // Each group is a painted plane. The portrait has no timeline or animation bindings.
+    static ImageSource Render()
+    {
+        var drawing=new DrawingGroup { ClipGeometry=new RectangleGeometry(new Rect(0,0,300,400)) };
+        using (var d=drawing.Open())
+        {
+            Brush ColorOf(string hex) => new SolidColorBrush((Color)ColorConverter.ConvertFromString("#"+hex));
+            void Shape(string c,string path,double weight=0) =>
+                d.DrawGeometry(c==null ? null:ColorOf(c),weight==0 ? null:new Pen(ColorOf("251321"),weight) { LineJoin=PenLineJoin.Round },Geometry.Parse(path));
+            void Spot(string c,double x,double y,double w,double h) =>
+                d.DrawEllipse(ColorOf(c),null,new Point(x,y),w,h);
+            const string ink="281420", gold="FFAB46",sun="FF7127",copper="D7491B",rust="85212A", wine="521829";
+            d.DrawRectangle(ColorOf("260E16"),null,new Rect(0,0,300,400));
+            Shape("9B160F","M0 0H140L0 153ZM300 0H248L30 400H300Z");
+            Shape("F1471E","M0 31L30 0H63L0 68ZM268 0H283L300 19V35Z M0 202L300 18V65L0 236Z");
+            for(int i=0;i<8;i++)
+            {
+                Spot("FFC054",19+i*10,18,2.7,2.7);
+            }
+
+            // The twin tails and recessed shadows sit behind the collar.
+            Shape(wine,"M78 60C16 50 9 121 -25 126Q9 128 19 119Q-10 167 10 228Q25 265 -24 327L9 424H332L290 305Q325 269 310 200Q321 102 249 66Z",3);
+            Shape(copper,"M71 67C13 64 30 112 -18 123Q20 117 35 95Q-14 169 26 229Q42 284 -18 315Q40 302 42 257Q60 316 1 350Q96 337 113 225L118 123Z",1.5);
+            Shape(sun,"M54 79Q-2 146 39 217C64 257 46 292 12 317Q58 300 63 271L57 156Z M230 76Q315 77 311 161L300 263Q299 185 274 181C297 234 288 290 264 304L232 233Z",1.3);
+            Shape(rust,"M235 60Q306 62 292 182L276 148Q289 187 263 244L308 338Q250 322 221 260Z",1);
+            Shape(gold,"M11 146Q9 116 50 86Q12 123 11 146ZM276 91Q312 136 298 189L296 148Z");
+
+            // Neck, pilot jacket and locking ring.
+            Shape("F4A47D","M122 252L118 311L98 322L139 361L220 313L193 297L185 220Z",2);
+            Shape("B95749","M123 248L189 252L190 286L125 306Z");
+            Shape("171924","M-5 400L7 360L88 324L108 282L119 286L120 310L153 321L196 294L191 265L202 260L231 308L313 354L315 415Z",3);
+            Shape("AB1021","M-5 399L5 363L77 320L89 337L132 357L160 401ZM162 402L195 335L229 305L305 346V406Z",2);
+            Shape("F32D1A","M-8 402L11 362L76 321L48 362L29 400ZM165 400L216 339L259 323L310 353L305 400Z",2);
+            Shape("FF6733","M3 374L20 350L79 317L64 332ZM195 377L231 335L270 330L294 345L239 342Z");
+            Shape("383543","M100 291L113 304L154 327L204 294L209 306L157 353L115 338Z",2);
+            Shape("080D1B","M118 320L150 335L159 376L186 335L157 351Z");
+            Shape("FDB234","M72 331L85 314L115 335L101 352Z M202 332L219 314L244 321L228 344Z",2);
+            Shape("FFF397","M82 321L111 337L81 327ZM216 323L239 322L230 330Z");
+            Shape("231827","M0 386L17 357L46 345L36 360L9 374V400H0ZM232 379L246 352L271 361L261 386Z");
+            Shape("7DFACC","M242 371L249 358L263 363L257 376Z");
+
+            d.PushTransform(new RotateTransform(-5,150,175));
+            // Hair cap and face silhouette.
+            Shape(copper,"M63 217Q18 173 46 100C54 61 75 34 133 28C198 10 255 50 266 124Q285 188 229 254L212 315L185 286L93 262Z",3);
+            Shape(rust,"M68 167L113 261L81 271L50 233L91 285L116 277L90 179ZM209 232L211 302L247 238L259 175Z");
+            Shape("F6A47C","M71 130Q53 169 66 196L68 220Q70 242 119 278Q133 289 143 286Q194 267 209 229C243 231 255 172 223 175L210 124L118 89Z",2.5);
+            Shape("FFE0B6","M76 145Q61 179 72 212Q71 242 126 280Q134 284 141 282Q186 264 197 237L210 199L193 141L118 114Z");
+            Shape("EE976D","M82 131L65 171L92 146L106 137L130 165L124 137Q146 166 165 175L139 128L189 163L202 186L209 158L174 101Z");
+            Shape("C05645","M222 187Q241 168 230 208Q231 189 223 197L220 215L213 209Z");
+            Shape("FFD1A2","M71 208L121 197L125 218L78 222ZM145 210L187 190L204 202L182 219Z");
+            Shape("EE8967","M121 202L111 220L124 223L116 218Z");
+            Shape(ink,"M111 219L119 222L114 222Z M114 244Q133 246 157 235Q142 247 114 244Z");
+            Shape("D98462","M128 252L145 249L133 254Z");
+            Shape("FFF8DB","M133 245L146 241L140 245Z");
+
+            // Indigo upper lashes, two-tone irises and twin catchlights.
+            Shape("FFF7EB","M69 171Q85 160 109 182L101 202Q72 205 69 171ZM140 182Q166 151 198 163Q192 202 150 203Z",1.4);
+            Shape("D8C1C1","M70 174Q87 168 107 185L102 190L67 180ZM144 182L177 161L199 163L193 175Q174 168 146 189Z");
+            Spot("20162C",88,185,12.5,17.6);
+            Spot("20162C",167,182,15.1,19.5);
+            Spot("1E669A",88,187,10.4,14.2);
+            Spot("18558C",167,184,12.7,15.9);
+            Spot("58C7F1",88.3,193,8,7.6);
+            Spot("50BBED",167,191,10.2,8.3);
+            Spot("101D42",87,183,5.6,10.6);
+            Spot("101D42",166,180,6.7,11.7);
+            Spot("FFFFFF",83,178,4.3,4.9);
+            Spot("FFFFFF",161,175,5.4,5.9);
+            Spot("FFFFFF",94,194,2.1,2.4);
+            Spot("FFFFFF",174,193,2.8,2.7);
+            Shape(ink,"M110 184Q84 161 68 177L57 164L67 168L63 161Q88 157 110 184Z M140 185Q165 148 196 158L207 151L201 163L209 161L190 177L193 165Q167 160 140 185Z");
+            Shape(ink,"M73 151Q86 143 112 165Q89 152 73 151ZM137 165Q163 141 192 141L183 145L168 148Z");
+            Shape(null,"M83 205L96 204M154 204Q178 206 190 187",1.2);
+            Shape("D26D57","M82 214L84 208L85 209ZM89 214L92 207L93 208ZM177 213L181 206L181 209ZM184 210L188 203L188 206Z");
+
+            // The swept fringe, hair ribbons and long framing locks.
+            Shape(sun,"M47 158Q39 57 119 32Q179 8 222 57L245 102L207 131Q178 109 153 94L171 147Q153 142 123 112L134 154Q105 142 100 104Q91 146 56 170Z",2);
+            Shape(copper,"M144 32C120 34 85 48 81 94Q79 126 54 166Q88 142 101 101Q100 132 130 151Q105 115 114 82Q116 57 144 32Z");
+            Shape(gold,"M140 34Q80 42 55 112Q61 74 83 55ZM92 89L102 66L98 86L114 62L111 80L121 76L114 96L124 97L109 111L107 97L101 98L94 95L87 102Z");
+            Shape("FFD488","M61 88L70 74L68 87L79 77L74 94L70 92L64 101L65 92ZM122 75L137 62L135 79L145 75L145 87Z");
+            Shape(copper,"M144 33Q196 23 227 60Q279 114 232 199Q231 156 213 137L229 191C239 235 191 262 224 327Q201 313 198 283Q190 323 217 342Q151 311 196 247Q205 206 195 160L181 131L183 162Q151 128 148 99Q142 130 159 146Q106 118 116 80Q119 43 144 33Z",2);
+            Shape(sun,"M150 35Q214 23 239 112L226 130L219 108Q208 87 184 74L207 128Q217 160 213 217Q198 180 188 141L170 105L176 143Q145 104 146 78L139 111L144 133Q116 100 121 80Q126 46 150 35Z");
+            Shape(gold,"M163 42L212 68L206 70L220 90L210 86L216 99L197 78L199 88L183 78L183 88L167 76L175 91L157 80L145 68L149 82L135 67Z");
+            Shape("FFCA67","M199 153Q220 210 195 244Q167 298 203 326Q178 291 202 255C234 207 209 168 199 153Z");
+            Shape(copper,"M55 112Q39 168 59 211Q92 292 54 331C96 304 94 262 74 206L71 165Q84 141 88 108L73 126L61 165L61 109Z",2);
+            Shape(sun,"M59 133Q50 172 65 211C92 285 81 302 61 324Q108 304 72 211L64 176L80 126L61 159Z");
+            Shape(gold,"M66 150Q51 180 72 236L81 273L76 235Q57 169 66 150Z");
+            Shape(null,"M112 37Q72 53 73 104M139 45Q138 75 167 105M171 39Q214 55 225 98M205 129Q241 205 205 261M243 128Q264 157 238 216",1.1);
+            // Paired lacquer-red interface clips.
+            Shape("921226","M47 101L30 54Q27 33 42 25Q76 26 91 53L71 66L58 95Z M193 49L214 21Q232 14 249 29L264 75L239 93L214 59Z",2.5);
+            Shape("F8311C","M45 91L34 53L46 29L74 41L82 52L62 61Z M201 47L219 23L242 30L259 70L240 79L221 53Z");
+            Shape("FF9651","M35 49L45 28L66 37L46 35ZM209 38L219 23L239 28L222 29Z");
+            Shape(ink,"M47 74L44 54L48 42L54 46ZM228 35L237 48L247 71L235 58Z");
+            d.Pop();
+        }
+        var result=new DrawingImage(drawing);
+        result.Freeze();
+        return result;
+    }
+}

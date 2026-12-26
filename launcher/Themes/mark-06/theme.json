@@ -1,0 +1,35 @@
+{
+  "format": 1,
+  "target": "antigravity",
+  "name": "Mark.06 · 月面轨道",
+  "version": "1.3.0",
+  "description": "月面机库、机械臂与蓝金装甲横跨首页。进入对话自动压暗背景，给正文与代码留出对比度。",
+  "dark": {
+    "surface": "#0A1426",
+    "ink": "#E1EDFF",
+    "accent": "#FFD184",
+    "added": "#69DDB7",
+    "removed": "#FF8992",
+    "skill": "#86BBFF",
+    "onAccent": "#291B08",
+    "sidebar": "#0B1B35",
+    "panel": "#11213A",
+    "line": "#42618A",
+    "muted": "#91AACC",
+    "violet": "#C5ABFF"
+  },
+  "light": {
+    "surface": "#EEF5FF",
+    "ink": "#152B47",
+    "accent": "#8E5306",
+    "added": "#096E54",
+    "removed": "#AD2D46",
+    "skill": "#135FB4",
+    "onAccent": "#FFFBF1",
+    "sidebar": "#DFEBFA",
+    "panel": "#FAFCFF",
+    "line": "#B0C6E1",
+    "muted": "#4F6787",
+    "violet": "#7047B3"
+  }
+}

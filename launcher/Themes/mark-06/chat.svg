@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="light">
+      <stop stop-color="{{skill}}" stop-opacity=".22"/>
+      <stop offset=".63" stop-color="{{skill}}" stop-opacity=".085"/>
+      <stop offset="1" stop-color="{{skill}}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="beacon">
+      <stop stop-color="{{accent}}" stop-opacity=".26"/>
+      <stop offset="1" stop-color="{{accent}}" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="{{surface}}"/>
+  <ellipse cx="1600" cy="155" rx="369" ry="530" fill="url(#light)"/>
+  <ellipse cx="0" cy="957" rx="396" ry="485" fill="url(#light)"/>
+  <g opacity=".56">
+    <path  d="M1530 155h.1M1540 587h.1M1508 447h.1M1523 589h.1M160 969h.1M1514 890h.1M233 376h.1M1435 420h.1M125 813h.1M1597 34h.1M4 836h.1M59 58h.1M1563 627h.1M116 55h.1M96 639h.1M1437 596h.1M244 156h.1M56 624h.1M18 199h.1M138 931h.1M1456 382h.1M135 776h.1M1407 544h.1M95 701h.1M21 996h.1M20 249h.1M1405 995h.1M1560 119h.1M148 53h.1M1398 149h.1M1502 216h.1M189 885h.1M82 532h.1M1446 53h.1M1419 402h.1M28 715h.1M1493 982h.1M1400 1h.1M1543 597h.1M1374 130h.1M196 61h.1M1549 614h.1M1444 280h.1M145 412h.1M1380 610h.1M1547 649h.1" stroke="{{skill}}" stroke-linecap="round" stroke-width="1.4" opacity="0.51"/>
+    <path class="drift" d="M167 341h.1M183 590h.1M7 856h.1M184 796h.1M138 853h.1M1381 832h.1M235 91h.1M32 685h.1M201 946h.1M1580 210h.1M6 576h.1M219 635h.1M18 533h.1M121 690h.1M27 481h.1M230 523h.1M206 615h.1M35 266h.1M154 537h.1M107 407h.1M153 220h.1M65 851h.1M1413 783h.1M1467 444h.1" stroke="{{muted}}" stroke-linecap="round" stroke-width="1.9" opacity="0.53"/>
+    <path  d="M26 249h.1M1432 765h.1M225 924h.1M1375 56h.1M162 352h.1M47 117h.1M204 546h.1M223 211h.1" stroke="{{skill}}" stroke-linecap="round" stroke-width="2" opacity="0.78"/>
+    <path class="drift" d="M240 372h.1M116 524h.1M140 784h.1M1484 246h.1M1491 783h.1M1467 248h.1M186 461h.1M158 751h.1M1432 530h.1" stroke="{{accent}}" stroke-linecap="round" stroke-width="2.6" opacity="0.86"/>
+    <path class="pulse" fill="{{accent}}" d="M148 268l1 6 6 1-6 1-1 6-1-6-6-1 6-1Z"/>
+  </g>
+  <g transform="translate(1658 143)" fill="none" stroke="{{skill}}">
+    <circle r="182" opacity=".32"/>
+    <circle r="156" opacity=".28" stroke-width="2"/>
+    <circle r="199" stroke-dasharray="1 9" opacity=".36"/>
+    <g class="orbit" stroke="{{accent}}" opacity=".66">
+      <circle r="182" stroke-width="2.6" stroke-dasharray="71 395 37 414"/>
+      <circle r="176" stroke-width="7" stroke-dasharray="1 19"/>
+    </g>
+    <g transform="rotate(-34)">
+      <ellipse rx="421" ry="73" stroke="{{accent}}" opacity=".42"/>
+      <ellipse rx="431" ry="80" opacity=".38"/>
+    </g>
+  </g>
+  <g fill="none" stroke="{{skill}}" opacity=".5">
+    <path d="M-38 470Q351 687 13 1052M-38 487Q330 684 5 1040"/>
+    <path d="M-52 430Q423 674 40 1055" stroke-dasharray="2 10"/>
+    <path d="M-50 864Q98 883 278 1010M-58 854Q127 893 258 992" opacity=".7"/>
+    <path d="M1473 970H1550V893M1543 954V964H1533M1444 970H1467" stroke="{{accent}}"/>
+  </g>
+  <g transform="translate(127 765)" fill="{{accent}}" class="pulse">
+    <circle r="65" fill="url(#beacon)"/>
+    <circle r="9" fill="none" stroke="{{accent}}"/>
+    <path d="M0 -23L2 -2L25 0L2 2L0 23L-2 2L-25 0L-2 -2Z"/>
+  </g>
+</svg>

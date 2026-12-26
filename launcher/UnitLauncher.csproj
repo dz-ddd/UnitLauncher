@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <UseWPF>true</UseWPF>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>Sequence</RootNamespace>
+    <Product>机甲启动台</Product>
+    <ApplicationManifest>../src/app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('unit.ico')">unit.ico</ApplicationIcon>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="LauncherChecks"/>
+    <Reference Include="System.Windows.Forms"/>
+    <Reference Include="System.Drawing"/>
+    <Reference Include="System.Xml.Linq"/>
+    <Reference Include="System.Web"/>
+    <Reference Include="System.Web.Extensions"/>
+    <Reference Include="Microsoft.CSharp"/>
+    <Compile Include="../src/Art/*.cs" Link="Art/%(Filename)%(Extension)"/>
+    <Compile Include="../src/Desktop.cs" Link="Desktop.cs"/>
+    <EmbeddedResource Include="../src/switch.wav" LogicalName="red.wav"/>
+    <EmbeddedResource Include="Sounds/*.wav" LogicalName="%(Filename)%(Extension)"/>
+    <Content Include="Themes/**/*.json;Themes/**/*.svg;Themes/**/*.png;Themes/**/*.jpg;Themes/*.md" CopyToOutputDirectory="PreserveNewest"/>
+  </ItemGroup>
+</Project>

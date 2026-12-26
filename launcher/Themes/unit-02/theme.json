@@ -1,0 +1,36 @@
+{
+  "format": 1,
+  "target": "gpt",
+  "name": "二号机 · 神经同步",
+  "version": "1.3.0",
+  "description": "朱红装甲，4K 明日香。窗口内叠加淡色人像、定位环和机械刻度。托盘可单独关闭内层装饰。",
+  "hud": {
+    "unit": "02",
+    "label": "NEURAL LINK",
+    "armor": "#EB2319",
+    "pilot": "ASUKA",
+    "portraitAlign": "top",
+    "interior": true
+  },
+  "codeThemeId": "codex",
+  "codeFont": "Consolas",
+  "uiFont": null,
+  "contrast": 68,
+  "opaqueWindows": true,
+  "dark": {
+    "surface": "#2B090D",
+    "ink": "#FFE5CF",
+    "accent": "#FF5138",
+    "added": "#72E4AF",
+    "removed": "#FF757A",
+    "skill": "#FFBF61"
+  },
+  "light": {
+    "surface": "#FFF1E9",
+    "ink": "#421115",
+    "accent": "#B91D17",
+    "added": "#00764F",
+    "removed": "#B32444",
+    "skill": "#985608"
+  }
+}

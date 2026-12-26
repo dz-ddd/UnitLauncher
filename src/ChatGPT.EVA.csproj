@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <UseWPF>true</UseWPF>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>ChatGPT.EVA</AssemblyName>
+    <RootNamespace>Sequence</RootNamespace>
+    <Product>ChatGPT · 同期启动</Product>
+    <Description>独立启动动画</Description>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon Condition="Exists('core.ico')">core.ico</ApplicationIcon>
+    <AutomaticallyUseReferenceAssemblyPackages>false</AutomaticallyUseReferenceAssemblyPackages>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="Verify"/>
+    <Reference Include="Microsoft.CSharp"/>
+    <Reference Include="System.Windows.Forms"/>
+    <Reference Include="System.Drawing"/>
+    <Reference Include="System.Xml.Linq"/>
+    <EmbeddedResource Include="switch.wav" LogicalName="switch.wav"/>
+  </ItemGroup>
+</Project>

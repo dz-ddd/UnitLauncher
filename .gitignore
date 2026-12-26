@@ -1,0 +1,7 @@
+/build/
+/dist/
+/preview/
+*.user
+**/bin/
+**/obj/
+/ChatGPT-EVA-Windows.zip

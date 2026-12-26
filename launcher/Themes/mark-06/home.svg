@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <radialGradient id="mist">
+      <stop stop-color="{{skill}}" stop-opacity=".40"/>
+      <stop offset=".55" stop-color="{{skill}}" stop-opacity=".12"/>
+      <stop offset="1" stop-color="{{skill}}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haze">
+      <stop stop-color="{{accent}}" stop-opacity=".55"/>
+      <stop offset=".44" stop-color="{{accent}}" stop-opacity=".14"/>
+      <stop offset="1" stop-color="{{accent}}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="moon" cx=".65" cy=".69" r=".72">
+      <stop stop-color="{{sidebar}}"/>
+      <stop offset=".5" stop-color="{{panel}}"/>
+      <stop offset=".69" stop-color="{{line}}"/>
+      <stop offset=".79" stop-color="{{skill}}"/>
+      <stop offset=".88" stop-color="{{ink}}"/>
+      <stop offset="1" stop-color="{{skill}}"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="0" y1="0" x2=".75" y2="1">
+      <stop stop-color="{{ink}}"/>
+      <stop offset=".38" stop-color="{{skill}}"/>
+      <stop offset=".76" stop-color="{{line}}" stop-opacity=".8"/>
+      <stop offset="1" stop-color="{{surface}}" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="gold">
+      <stop stop-color="{{accent}}" stop-opacity="0"/>
+      <stop offset=".36" stop-color="{{accent}}"/>
+      <stop offset=".53" stop-color="{{ink}}"/>
+      <stop offset="1" stop-color="{{accent}}"/>
+    </linearGradient>
+    <linearGradient id="horizon" gradientUnits="userSpaceOnUse" x1="330" y1="862" x2="284" y2="1010">
+      <stop stop-color="{{skill}}" stop-opacity=".56"/>
+      <stop offset=".1" stop-color="{{line}}" stop-opacity=".9"/>
+      <stop offset=".37" stop-color="{{panel}}"/>
+      <stop offset="1" stop-color="{{sidebar}}"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="1000" fill="{{surface}}"/>
+  <ellipse cx="1405" cy="135" rx="607" ry="494" fill="url(#mist)"/>
+  <ellipse cx="104" cy="862" rx="628" ry="362" fill="url(#mist)"/>
+  <g opacity=".85">
+    <path  d="M530 40h.1M1275 106h.1M1385 228h.1M258 224h.1M1216 15h.1M814 5h.1M716 42h.1M1299 247h.1M1047 999h.1M377 984h.1M265 574h.1M296 384h.1M1325 739h.1M1094 26h.1M1068 827h.1M181 160h.1M1504 270h.1M865 939h.1M234 464h.1M1335 87h.1M1328 320h.1M1183 51h.1M382 126h.1M360 846h.1M140 114h.1M1206 727h.1M162 190h.1M1562 36h.1M1596 692h.1M1310 687h.1M286 441h.1M1550 117h.1M965 75h.1M1510 423h.1M1570 941h.1M508 124h.1M1267 908h.1M563 91h.1M1422 197h.1M74 355h.1M1279 791h.1M564 68h.1M1516 401h.1M855 973h.1M1426 575h.1M47 218h.1M1498 112h.1M1596 663h.1M1457 441h.1M1177 826h.1M120 599h.1M307 297h.1M95 424h.1M1423 869h.1M228 348h.1M41 489h.1M1368 707h.1M1595 711h.1M424 180h.1M1293 608h.1M185 78h.1M1581 132h.1M165 528h.1M1016 934h.1M82 714h.1M199 792h.1M732 55h.1M626 807h.1M1139 933h.1M1170 338h.1M645 484h.1M1417 332h.1M225 607h.1M125 86h.1M1312 633h.1M1445 566h.1M1512 358h.1M864 135h.1M1595 183h.1M1165 611h.1M179 251h.1M281 950h.1M1476 320h.1M234 617h.1M851 158h.1M267 526h.1M84 496h.1M721 144h.1M1350 717h.1M1298 143h.1M1338 2h.1M1283 735h.1M729 59h.1M1589 792h.1M1526 255h.1M1168 188h.1M875 7h.1M266 642h.1M476 156h.1M1165 647h.1M466 930h.1M1524 643h.1M399 747h.1M125 839h.1M358 766h.1M1261 339h.1M1252 979h.1M1119 972h.1M1486 661h.1M1225 688h.1M405 719h.1M1401 717h.1M210 478h.1M442 892h.1M382 266h.1M75 359h.1M1042 958h.1M1412 340h.1M600 128h.1M622 993h.1M981 150h.1M203 443h.1M1119 821h.1M273 785h.1M541 882h.1M1496 228h.1M1442 176h.1M283 30h.1M1156 146h.1M199 409h.1M171 848h.1M940 87h.1M93 302h.1M1508 500h.1M639 99h.1M1010 19h.1M148 589h.1M1458 978h.1M370 73h.1M26 600h.1M322 582h.1M398 456h.1M75 679h.1M770 92h.1M1439 300h.1M429 856h.1M1376 285h.1M1264 569h.1M1222 531h.1M263 20h.1M425 658h.1M431 952h.1M969 153h.1M1597 727h.1M1190 938h.1M1089 223h.1M1198 793h.1M72 975h.1M1024 997h.1M1378 251h.1M1241 665h.1M929 884h.1M1318 49h.1M296 42h.1M144 759h.1M1138 82h.1M1294 30h.1M1524 114h.1M1251 886h.1M1060 836h.1M42 440h.1M1288 727h.1M458 990h.1M242 666h.1M181 475h.1M656 872h.1M1306 208h.1M727 910h.1M581 174h.1M854 91h.1M1461 615h.1M45 759h.1M1588 146h.1M1252 16h.1M1352 392h.1M1081 7h.1M1150 965h.1" stroke="{{skill}}" stroke-linecap="round" stroke-width="1.4" opacity="0.51"/>
+    <path class="drift" d="M354 467h.1M1578 440h.1M1074 114h.1M952 100h.1M816 951h.1M1579 114h.1M519 821h.1M127 78h.1M317 723h.1M1218 627h.1M942 19h.1M848 171h.1M822 969h.1M1179 476h.1M43 217h.1M714 953h.1M1567 301h.1M287 976h.1M1284 406h.1M1288 974h.1M1581 524h.1M105 620h.1M1169 55h.1M78 94h.1M3 206h.1M1157 349h.1M63 24h.1M361 85h.1M1544 177h.1M815 839h.1M194 571h.1M270 922h.1M1566 142h.1M1134 922h.1M1066 908h.1M69 376h.1M806 126h.1M539 805h.1M157 842h.1M139 509h.1M71 604h.1M167 202h.1M373 868h.1M26 53h.1M1433 886h.1M155 620h.1M272 772h.1M394 611h.1M68 227h.1M106 477h.1M1541 190h.1M326 874h.1M1434 226h.1M1309 373h.1M1428 857h.1M862 840h.1M719 66h.1M220 238h.1M1466 740h.1M1206 638h.1M461 165h.1M890 810h.1M1125 105h.1M176 589h.1M218 618h.1M1023 104h.1M1235 913h.1M854 183h.1M1363 520h.1M1087 71h.1M193 977h.1M1430 145h.1M75 520h.1M318 0h.1M952 868h.1M121 523h.1M280 913h.1M198 347h.1M822 807h.1M858 314h.1M372 288h.1M921 929h.1M1381 818h.1" stroke="{{muted}}" stroke-linecap="round" stroke-width="1.9" opacity="0.53"/>
+    <path  d="M207 50h.1M444 158h.1M812 943h.1M1339 929h.1M1491 370h.1M194 334h.1M367 43h.1M1431 701h.1M13 777h.1M430 991h.1M802 944h.1M128 707h.1M1244 299h.1M1598 819h.1M803 863h.1M1214 222h.1M102 275h.1M1066 59h.1M1206 789h.1M615 877h.1M917 72h.1M912 846h.1M1387 591h.1M1320 494h.1M380 774h.1M94 393h.1M1045 152h.1M45 532h.1M418 801h.1M21 578h.1M1198 568h.1M987 113h.1M336 491h.1M929 70h.1M39 856h.1M17 438h.1M174 268h.1M1529 668h.1M979 29h.1M186 844h.1M225 904h.1M1435 925h.1M497 854h.1M1427 681h.1M83 207h.1M45 246h.1M958 992h.1M850 950h.1M1338 197h.1M1320 953h.1M397 345h.1M1164 772h.1M1335 870h.1M1446 886h.1M39 405h.1M434 953h.1M1213 756h.1M1288 657h.1M1246 200h.1M1236 496h.1M568 837h.1M440 145h.1M923 122h.1M1332 661h.1M418 135h.1M356 986h.1" stroke="{{skill}}" stroke-linecap="round" stroke-width="2" opacity="0.78"/>
+    <path class="drift" d="M277 327h.1M1205 868h.1M712 961h.1M162 204h.1M1584 556h.1M1221 776h.1M34 209h.1M259 592h.1M1255 834h.1M997 844h.1M1311 505h.1M460 787h.1M1314 375h.1M302 161h.1M123 805h.1M132 613h.1M1429 386h.1M435 955h.1M1266 120h.1M411 923h.1M240 72h.1M372 445h.1M33 172h.1M417 133h.1M285 892h.1M115 194h.1M645 57h.1M185 64h.1M537 863h.1M1197 33h.1M1433 271h.1M77 395h.1M1207 829h.1M1467 562h.1M1233 727h.1M714 828h.1M2 306h.1M385 625h.1M792 896h.1M283 201h.1M1170 97h.1M1335 342h.1M1208 584h.1M251 98h.1M1305 50h.1M1377 723h.1M1171 257h.1M1417 408h.1M1369 577h.1M842 72h.1M50 408h.1M146 863h.1M1328 358h.1M1180 838h.1M1299 739h.1" stroke="{{accent}}" stroke-linecap="round" stroke-width="2.6" opacity="0.86"/>
+    <path class="pulse" fill="{{accent}}" d="M1513 284l1 6 6 1-6 1-1 6-1-6-6-1 6-1ZM898 846l1 6 6 1-6 1-1 6-1-6-6-1 6-1ZM316 738l1 6 6 1-6 1-1 6-1-6-6-1 6-1Z"/>
+  </g>
+  <g fill="none" stroke="{{skill}}" stroke-width="1">
+    <path opacity=".29" d="M-50 378Q374 74 871-28M-70 387Q318 98 816-26"/>
+    <path opacity=".34" stroke-dasharray="1 9" d="M-12 391Q319 124 963-31"/>
+    <path opacity=".32" d="M1408 1019Q1582 764 1610 487M1415 1019Q1584 773 1610 560"/>
+    <path opacity=".25" stroke-dasharray="1 12" d="M1364 1026Q1558 751 1613 360"/>
+  </g>
+  <g transform="translate(235 212)">
+    <circle r="36" fill="url(#haze)"/>
+    <circle r="11" fill="none" stroke="{{accent}}"/>
+    <path fill="{{accent}}" d="M-4 0L0 -17L4 0L0 17Z M0 -3L35 0L0 3L-35 0Z"/>
+    <path fill="none" stroke="{{accent}}" opacity=".65" d="M38 0H93M98 0H103M108 0H110M0 21V58M0 63V66"/>
+  </g>
+  <g transform="translate(1348 219)">
+    <circle r="288" fill="url(#mist)"/>
+    <g fill="none" stroke="{{skill}}" opacity=".51">
+      <circle r="206" stroke-width="1" stroke-dasharray="1 6"/>
+      <circle r="189" stroke-width=".8"/>
+      <circle r="175" stroke-width="1.3" stroke-dasharray="76 18 1 5 20 11"/>
+      <path d="M-218 0H-163 M218 0H163 M0 218V163 M0 -218V-163"/>
+    </g>
+    <g class="orbit" fill="none" stroke="{{accent}}">
+      <circle r="190" stroke-width="3" stroke-dasharray="145 568 88 100 16 277"/>
+      <circle r="199" stroke-width="8" stroke-dasharray="1.1 12.888" opacity=".75"/>
+      <circle cx="190" r="4" fill="{{accent}}"/>
+      <circle cx="-190" r="7"/>
+    </g>
+    <g class="retro" fill="none" stroke="{{skill}}">
+      <circle r="151" stroke-width="3" stroke-dasharray="40 45 10 120 128 33 2 19 1 5 2 545"/>
+      <circle r="159" stroke-width="5" stroke-dasharray="1 3" opacity=".5"/>
+      <circle cy="-151" r="4" fill="{{skill}}"/>
+    </g>
+    <g transform="rotate(-24)" stroke="url(#gold)" fill="none">
+      <ellipse rx="344" ry="63" stroke-width="2"/>
+      <ellipse rx="322" ry="54" stroke-width="7" opacity=".32"/>
+    </g>
+    <circle r="122" fill="url(#moon)" stroke="url(#rim)" stroke-width="3"/>
+    <path fill="{{surface}}" opacity=".58" d="M-110 -23A106 106 0 0 1 44 -107C-6 -85 -52 -40 -51 24Q-49 69 -3 114A118 118 0 0 1 -110 -23Z"/>
+    <path fill="none" stroke="{{ink}}" stroke-opacity=".3" d="M-121 -10A122 122 0 0 1 -19 -120 M-113 -60A128 128 0 0 1 -11 -127"/>
+    <g transform="rotate(-24)" fill="none">
+      <path stroke="{{accent}}" stroke-opacity=".26" stroke-width="12" d="M-325 0A325 56 0 0 0 325 0"/>
+      <path stroke="url(#gold)" stroke-width="3.5" d="M-344 0A344 63 0 0 0 344 0"/>
+      <path stroke="{{accent}}" stroke-width="1.2" d="M-315 0A315 47 0 0 0 315 0"/>
+      <path stroke="{{accent}}" stroke-opacity=".66" stroke-width="1.3" stroke-dasharray="3 6" d="M-360 0A360 72 0 0 0 360 0"/>
+      <g transform="translate(-177 54)">
+        <circle r="110" fill="url(#haze)" class="pulse"/>
+        <path d="M0 -23L3 -3L69 0L3 3L0 23L-3 3L-69 0L-3 -3Z" fill="{{accent}}"/>
+        <circle r="4" fill="{{ink}}"/>
+      </g>
+    </g>
+    <g transform="translate(-85 -88)" class="pulse">
+      <circle r="80" fill="url(#mist)"/>
+      <path d="M0 -30L3 -2L81 0L3 2L0 30L-3 2L-81 0L-3 -2Z" fill="{{ink}}"/>
+    </g>
+  </g>
+  <g class="glide" opacity="0">
+    <path d="M612 73L808 -5" stroke="{{skill}}" stroke-width="1.8"/>
+    <circle cx="612" cy="73" r="4" fill="{{ink}}"/>
+  </g>
+  <path d="M-20 810Q561 826 1066 1048L-20 1048Z" fill="url(#horizon)" stroke="url(#rim)" stroke-width="3"/>
+  <g fill="none" stroke="{{skill}}">
+    <path d="M-20 794Q560 800 1096 1040M-20 801Q560 807 1084 1048" opacity=".36"/>
+    <path d="M-20 759Q590 780 1200 1048" opacity=".3" stroke-dasharray="2 9"/>
+    <path d="M-60 875Q380 837 791 1016M-40 919Q276 865 694 1029M-50 1009Q236 894 628 1059" opacity=".29"/>
+    <path d="M290 829Q171 852 70 1010M335 835Q264 892 234 1010M393 849Q338 909 358 1010M475 865Q466 884 506 1010M561 888Q577 917 673 1010" opacity=".22"/>
+  </g>
+  <path d="M-5 810Q211 815 381 848" fill="none" stroke="{{ink}}" stroke-width="2.4" opacity=".76"/>
+  <g transform="translate(258 828)">
+    <ellipse rx="150" ry="55" fill="url(#mist)"/>
+    <path d="M-94 -12L0 -3L73 12L0 3Z" fill="{{ink}}"/>
+  </g>
+  <g transform="translate(96 704)" fill="{{accent}}">
+    <path d="M0 8L8 0H27L34 7V41L27 48H7L0 41Z M8 10V38L10 40H24L26 38V10L24 8H10Z M42 8L50 0H75V8H53L50 11V19H69L76 26V41L69 48H49L42 41Z M50 27V38L52 40H66L68 38V29L66 27Z" fill-rule="evenodd"/>
+    <path d="M94 1H137V3H94ZM94 9H118V11H94ZM94 39L100 28H105L99 39ZM104 39L110 28H115L109 39ZM114 39L120 28H125L119 39Z"/>
+    <path fill="none" stroke="{{accent}}" d="M-13 5V-12H4M68 60H86V43M-13 23V48M-13 60H29"/>
+  </g>
+</svg>
